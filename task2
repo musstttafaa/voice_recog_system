@@ -1,0 +1,52 @@
+import speech_recognition as sr
+
+recognizer = sr.Recognizer()
+
+def generate_response(text):
+    
+    if "hello" in text or "hi" in text:
+        return "Hello! How can I help you?"
+
+    elif "how are you" in text:
+        return "I'm doing great, thank you! How are you?"
+
+    elif "what's your name" in text:
+        return "I am a simple Python voice assistant."
+
+    elif "what is the time" in text:
+        from datetime import datetime
+        return "The current time is " + datetime.now().strftime("%I:%M %p")
+
+    elif "thanks" in text or "thank you" in text:
+        return "You're welcome"
+
+    elif "what is your job" in text:
+        return "I convert voice to text"
+    
+    elif "can you help me" in text:
+        return "sure! i can help you "
+
+    else:
+        return "you said: " + text
+
+
+while True:
+    with sr.Microphone() as source:
+        print("Listening...")
+        audio = recognizer.listen(source)
+
+    try:
+        text = recognizer.recognize_google(audio).lower()
+        print("You said:", text)
+
+        # Exit 
+        if text in ["exit"]:
+            print("Goodbye!")
+            break
+
+        # for basic conversation
+        response = generate_response(text)
+        print("Bot:", response)
+
+    except:
+        print("I didn't understand.")
